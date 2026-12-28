@@ -234,16 +234,16 @@ def analyze(data):
     }
 
 
-def main():
-    parser = argparse.ArgumentParser(description="比较同一决策下的互斥改动，参见 assets/priority.json")
+def run_cli(analyzer, description):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("file", type=Path, help="UTF-8 JSON 数据文件")
     args = parser.parse_args()
     try:
         data = json.loads(args.file.read_text(encoding="utf-8-sig"), object_pairs_hook=object_once)
-        print(json.dumps(analyze(data), ensure_ascii=False, indent=2, allow_nan=False))
+        print(json.dumps(analyzer(data), ensure_ascii=False, indent=2, allow_nan=False))
     except (OSError, ValueError, OverflowError) as error:
         parser.error(str(error))
 
 
 if __name__ == "__main__":
-    main()
+    run_cli(analyze, "比较同一决策下的互斥改动，参见 assets/priority.json")

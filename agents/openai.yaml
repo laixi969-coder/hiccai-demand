@@ -1,4 +1,4 @@
 interface:
   display_name: "hiccai-demand · 需求研究"
-  short_description: "测量需求强度与缺口，比较产品改动的净增贡献，决定先投入还是先验证"
-  default_prompt: "用 $hiccai-demand 分析客户取舍，测量需求强度，说明该守住什么、优先投入什么、哪些数据会改变结论。"
+  short_description: "测量需求强度，追踪竞争替代，比较产品组合收益与对手跟进后的优势"
+  default_prompt: "用 $hiccai-demand 分析应该满足谁的哪项需求、从哪些备选争取增长、靠什么赢，以及对手跟进后是否仍值得投入。"

@@ -46,3 +46,21 @@
 | Alex Deng、Victor Hu（2015），[Diluted Treatment Effect Estimation for Trigger Analysis](https://alexdeng.github.io/public/files/wsdm2015-dilution.pdf) | 只受影响的人群与总体的效应存在换算条件。脚本要求先对齐实验与覆盖口径，不自动推断触发率。 |
 | Elea McDonnell Feit、Ron Berman（2019），[Test & Roll](https://ron-berman.com/papers/testandroll.pdf) | 把测试与推广的成本、收益放到同一决策里。本文采用明确的经营假设和保守范围，未复现原文的最优样本量模型。 |
 | [CSC 665 讲义第 1 个定理](https://zcc1307.github.io/courses/csc665fa19/notes/conc_2.pdf#page=1) 和 [NIST 多重区间说明](https://www.itl.nist.gov/div898/handbook/prc/section4/prc473.htm) | 对固定样本的独立伯努利观测反解二项 Chernoff 尾界，再按 Bonferroni 原理分配多组误差。组内相关、连续监测或选择性报告会改变适用条件。 |
+
+## 需求、竞争与优势如何连接
+
+[竞争决策方法](competition.md)把以下研究转成一套共同的选择记录。响应路径、按组合贡献下界排序、示例数据与阈值推演均为本技能的独立设计。原著未验证本计算器的预测能力。
+
+### 从谁那里争取增长
+
+- Christopher T. Conlon、Julie Holland Mortimer，[Effects of Product Availability](https://www.nber.org/papers/w16506)（2010 年工作论文）和 [Empirical Properties of Diversion Ratios](https://www.nber.org/papers/w24816)（2018 年工作论文）。撤品实验能揭示替代方案，但受到价格、质量或供给变化影响的顾客可能不同。[Mortimer 2022 年报告第 4 至 6 页](https://www.ftc.gov/system/files/ftc_gov/pdf/mortimer_ftc_keynote_2022.pdf#page=4)说明不同干预下的分流口径。
+- Harald J. van Heerde、Shuba Srinivasan、Marnik G. Dekimpe（2010），[Estimating Cannibalization Rates for Pioneering Innovations](https://questrompublish.bu.edu/ssrini/MKS2010.pdf)。拆开自家同品类及跨品类转移、竞品变化和需求扩张。本技能按各格选择比例做净额核算，未复现作者的时间序列模型。
+- Jon Wakefield（2004），[Ecological Inference for 2 × 2 Tables](https://www.stat.purdue.edu/~chuanhai/teaching/Stat598A/Wakefield_Ecology.pdf)。边际分布通常无法唯一确定交叉表。应用到购买数据时须区分市场净变化、同人迁移和干预造成的变化。
+- 英国竞争与市场管理局（2018），[消费者调查设计指引](https://www.gov.uk/government/publications/mergers-consumer-survey-evidence-design-and-presentation/good-practice-in-the-design-and-presentation-of-customer-survey-evidence-in-merger-cases)。参考最近一次具体选择的问法，保留不知道、放弃和延迟等回答。调查陈述与实际交易分列。
+
+### 哪些收益能够留下
+
+- Michael E. Porter（1985），[Competitive Advantage](https://www.simonandschuster.com/books/Competitive-Advantage/Michael-E-Porter/9780684841465) 与[哈佛商学院价值链说明](https://www.isc.hbs.edu/strategy/business-strategy/Pages/the-value-chain.aspx)。把相对溢价或成本差追到具体活动，检查能力证据。一个卖点的流行程度不足以证明执行优势。
+- Adam M. Brandenburger、Harborne W. Stuart Jr.（1996），[Value-Based Business Strategy](https://www.columbia.edu/~hws7/VBBS.pdf)。区分创造的价值与企业能保留的部分。本模型用可观察的经营贡献衡量企业收益，不能还原全链条创造的价值。
+- Hubert Gatignon、Thomas S. Robertson、Adam J. Fein（1997），[Incumbent Defense Strategies Against New Product Entry](https://www.sciencedirect.com/science/article/pii/S0167811696000353)。将回应时点和手段分开考察。行业研究无法提供本项目的跟进概率，需要具体对手的行为记录。
+- Robert R. Wiggins、Timothy W. Ruefli（2002），[Sustained Competitive Advantage](https://digitalcommons.memphis.edu/facpubs/12075/)。用相对表现及持续时间约束长期优势的判断。短期选择实验只能提供观察期内的线索。
