@@ -1,4 +1,4 @@
 interface:
-  display_name: "hiccai-demand · 需求研究"
-  short_description: "测量需求强度与竞争价值，追踪需求演化，检验新品带来的新增消费和长期增长机会"
-  default_prompt: "用 $hiccai-demand 判断新品满足了谁的什么需求，有多少新增消费、多少替代，下一步怎样验证新品类机会。"
+  display_name: "hiccai-demand · 需求金字塔"
+  short_description: "找出顾客同时需要什么，验证底层门槛与市场广度，画出需求金字塔并给出产品取舍"
+  default_prompt: "用 $hiccai-demand 画一张需求金字塔，找出该一起满足的需求、优先守住的底线和各层覆盖面，给出一条能验证的产品建议。"
