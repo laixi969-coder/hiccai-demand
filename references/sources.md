@@ -64,3 +64,26 @@
 - Adam M. Brandenburger、Harborne W. Stuart Jr.（1996），[Value-Based Business Strategy](https://www.columbia.edu/~hws7/VBBS.pdf)。区分创造的价值与企业能保留的部分。本模型用可观察的经营贡献衡量企业收益，不能还原全链条创造的价值。
 - Hubert Gatignon、Thomas S. Robertson、Adam J. Fein（1997），[Incumbent Defense Strategies Against New Product Entry](https://www.sciencedirect.com/science/article/pii/S0167811696000353)。将回应时点和手段分开考察。行业研究无法提供本项目的跟进概率，需要具体对手的行为记录。
 - Robert R. Wiggins、Timothy W. Ruefli（2002），[Sustained Competitive Advantage](https://digitalcommons.memphis.edu/facpubs/12075/)。用相对表现及持续时间约束长期优势的判断。短期选择实验只能提供观察期内的线索。
+
+## 需求互补、重复购买与增长回路
+
+[长期增长决策](growth.md)将以下工作转为可检验的经营假设。四方案共用初始状态、推荐滞后一周期、经验折旧与饱和曲线、履约顺序、情景筛选是本技能的建模选择。文献没有为具体企业提供这些参数。
+
+### 互补与反馈如何区分
+
+- Paul Milgrom、John Roberts（1995），[Complementarities and Fit](https://milgrom.people.stanford.edu/wp-content/uploads/1995/05/Complementarities-and-fit.pdf)。比较一项行动在另一项存在与否时的边际价值。对指定四格成立的互补关系不能直接推广到所有价格与规模。
+- Susan Athey、Scott Stern（1998），[组织设计互补性的经验检验](https://www.nber.org/papers/w6600)。共同采用几项做法可能源于同一管理能力或未观察到的条件。需要可区分单项、组合与共同原因的证据。
+- Jim Collins，[Turning the Flywheel](https://www.jimcollins.com/books/turningtheflywheel.html) 与 Reforge，[Growth Loops Are the New Funnels](https://www.reforge.com/blog/growth-loops)。用于画出本轮产出怎样回到下一轮。实践框架不提供因果效应或必然增长的保证。
+- Michael L. Katz、Carl Shapiro（1994），[Systems Competition and Network Effects](https://faculty.haas.berkeley.edu/shapiro/systems.pdf)。产品互补、推荐扩散和用户规模改变他人价值需要不同证据。
+
+### 怎样估计一批顾客的长期价值
+
+- Peter S. Fader、Bruce G. S. Hardie，[复购预测方法](https://www.brucehardie.com/notes/007/)与[客户基础分析](https://faculty.wharton.upenn.edu/wp-content/uploads/2012/04/Fader_hardie_jim_09.pdf)。将新客进入时间和随后行为分开，非合约业务要允许顾客间歇回来。计算器使用输入的各龄付款比例，未拟合完整的概率模型。
+- Fader、Hardie（2010），[Customer-Base Valuation in a Contractual Setting](https://www.brucehardie.com/papers/022/)。不同留存倾向的人退出速度不同，幸存群体的留存率上升可能来自构成变化。不要仅据此断言产品形成正反馈。
+- Sunil Gupta、Donald R. Lehmann、Jennifer Ames Stuart（2004），[Valuing Customers](https://doi.org/10.1509/jmkr.41.1.7.25084)。将分期顾客贡献与获取成本放在同一时间轴上折现。此处只算明确窗口内的相对净现值，未估企业终值。
+
+### 如何检验回路中的每一步
+
+- Raghuram Iyengar、Young-Hoon Park（2016 工作论文），[推荐券现场实验](https://knowledge.wharton.upenn.edu/wp-content/uploads/2016-06-28-Iyengar-Paper.pdf)。将原顾客、受邀者、补贴和全部收入放在同一对照中核算。用码量不能代替新增购买。
+- Martin Saveski 等（2017），[Detecting Network Effects](https://faculty.washington.edu/msaveski/assets/publications/2017_detecting_network_effects/paper.pdf)。推荐或互动会让不同随机组互相影响。根据传播边界考虑社群随机和外溢检查。
+- Steven D. Levitt、John A. List、Chad Syverson（2012 工作论文），[Learning by Doing](https://www.nber.org/papers/w18017) 与 C. Lanier Benkard（2000），[Learning and Forgetting](https://www.aeaweb.org/articles?id=10.1257%2Faer.90.4.1034)。为验证经验积累、效率改善与遗忘提供研究思路。制造业的学习参数不能直接套到零售、防流失或推荐。
