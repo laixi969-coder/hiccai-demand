@@ -32,3 +32,17 @@
 - Ying Zhang、Ayelet Fishbach、Arie W. Kruglanski（2007），[The Dilution Model](https://pubmed.ncbi.nlm.nih.gov/17352599/)。多个目标同时突出时，单一手段对特定目标的有效性感知可能降低。可以比较单一主张与多主张表达，不能据此限定产品只满足一项需求。
 - April Dunford，[A Quickstart Guide to Positioning](https://www.aprildunford.com/post/a-quickstart-guide-to-positioning)。从顾客没有这款产品时会怎么办来界定备选。结合实际改选核实对手。
 - NielsenIQ（2022），[The Value of Incrementality](https://nielseniq.com/global/en/insights/education/2022/the-value-of-incrementality-seeing-the-full-assortment-picture/)。从商品组合检查新增与内部转移。行业方法说明可帮助选择核算口径，不能提供本项目的增量比例。
+
+## 需求强度与量化决策
+
+以下资料分别支撑不同的测量步骤。[量化决策方法](priority.md)中以有代价的行动刻画缺口、分开估计降级与升级、按净增贡献下界筛选候选，是本技能的应用设计。尚未在各品类验证其预测能力。
+
+| 依据 | 采用的做法与限制 |
+|---|---|
+| Strategyn，[Outcome-Driven Innovation](https://strategyn.com/outcome-driven-innovation/) 及[术语表](https://strategyn.com/wp-content/uploads/2022/12/The-Language-of-ODI.pdf#page=9) | 重要度与满意度用于筛选可能被忽视的结果。额外核对同一受访者是否同时重要且不满，避免混淆两个总体比例与交集。 |
+| Hideo Aizaki、James Fogarty（2021 修订），[Non-Market Valuation with R，第 3 章](https://nmvr.skr.jp/03-bws1.html) | 采用对象型最佳最差选择的标准化计数。只有题组设计和样本可比时才横向解释，脚本未拟合个体效用模型。 |
+| Vikas Mittal、William T. Ross Jr.、Patrick M. Baldasare（1998），[属性表现的非对称影响](https://journals.sagepub.com/doi/abs/10.1177/002224299806200104) | 从满意度和再购意向的非对称现象提出两个方向的检验。具体成交损失和收益必须另测。 |
+| Jonas Schmidt、Tammo H. A. Bijmolt（2020），[支付意愿假设偏差的元分析](https://link.springer.com/article/10.1007/s11747-019-00666-6) | 口头价格、实际代价和真实成交分别报告，不套用跨研究平均折扣。 |
+| Alex Deng、Victor Hu（2015），[Diluted Treatment Effect Estimation for Trigger Analysis](https://alexdeng.github.io/public/files/wsdm2015-dilution.pdf) | 只受影响的人群与总体的效应存在换算条件。脚本要求先对齐实验与覆盖口径，不自动推断触发率。 |
+| Elea McDonnell Feit、Ron Berman（2019），[Test & Roll](https://ron-berman.com/papers/testandroll.pdf) | 把测试与推广的成本、收益放到同一决策里。本文采用明确的经营假设和保守范围，未复现原文的最优样本量模型。 |
+| [CSC 665 讲义第 1 个定理](https://zcc1307.github.io/courses/csc665fa19/notes/conc_2.pdf#page=1) 和 [NIST 多重区间说明](https://www.itl.nist.gov/div898/handbook/prc/section4/prc473.htm) | 对固定样本的独立伯努利观测反解二项 Chernoff 尾界，再按 Bonferroni 原理分配多组误差。组内相关、连续监测或选择性报告会改变适用条件。 |

@@ -1,4 +1,4 @@
 interface:
   display_name: "hiccai-demand · 需求研究"
-  short_description: "拆解具体购买场景和需求关系，判断产品先补什么、靠什么赢、如何验证"
-  default_prompt: "用 $hiccai-demand 分析这次选择，找出哪些需求必须一起满足、哪项改善能让客户换选，以及什么证据会改变判断。"
+  short_description: "测量需求强度与缺口，比较产品改动的净增贡献，决定先投入还是先验证"
+  default_prompt: "用 $hiccai-demand 分析客户取舍，测量需求强度，说明该守住什么、优先投入什么、哪些数据会改变结论。"
