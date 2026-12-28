@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measure demand overlap in one sample. Layer order always comes from the analyst."""
+"""Keep evidence about prerequisites separate from the sample measuring reach."""
 import argparse
 import json
 from fractions import Fraction
@@ -9,8 +9,10 @@ from pathlib import Path
 from string import Template
 
 if __package__:
+    from . import order
     from . import priority as core
 else:
+    import order
     import priority as core
 
 
@@ -46,7 +48,7 @@ def read_counts(data, items, n):
             raise ValueError("只使用已列需求，相同组合请先合并")
         groups[key] = core.number(row["人数"], "人数", integer=True, positive=True)
     if sum(groups.values()) != n:
-        raise ValueError("每人只计一组，含无要求者，合计须等于样本量")
+        raise ValueError("每个对象只计一组，含无要求者，合计须等于样本量")
     counts = {k: sum(x for group, x in groups.items() if k in group) for k in items}
     return counts, groups
 
@@ -66,11 +68,8 @@ def percent(x, base):
     return core.pct(Fraction(x, base)) if base else None
 
 
-def analyze(data):
-    core.fields(data, ["口径", "样本量", "需求"],
-                ["标题", "组合明细", "单项人数", "层级", "缺口", "建议"])
+def coverage(data, items, tiers):
     n = core.number(data["样本量"], "样本量", integer=True, positive=True)
-    items = names(data["需求"])
     counts, groups = read_counts(data, items, n)
     gaps = data.get("缺口", {})
     core.fields(gaps, [], items)
@@ -97,7 +96,6 @@ def analyze(data):
         both, either = overlap(keys, counts, groups, n)
         pairs.append({"需求": list(keys), "同时人数": both, "任一人数": either})
 
-    tiers = data.get("层级", [])
     if "层级" in data and (not isinstance(tiers, list) or len(tiers) < 2):
         raise ValueError("层级至少两层，方向未知时请省略层级")
     levels, path = [], []
@@ -112,14 +110,37 @@ def analyze(data):
         levels.append({"本层": keys, "依据": core.label(tier, "依据"), "本层同时人数": own,
                        "本层覆盖率%": [percent(x, n) for x in own],
                        "累计人数": joint, "累计覆盖率%": [percent(x, n) for x in joint]})
+    return {"样本量": n, "计算依据": "同一对象的组合明细" if groups is not None else "单项计数，仅知可能范围",
+            "说明": "上下界相同表示数量已确定。累计覆盖递减不能证明先后或销量。",
+            "全部候选": {"同时人数": all_items, "任一人数": any_item},
+            "单项": single, "两项": pairs, "自下而上": levels, "未分层": [k for k in items if k not in path]}
+
+
+def analyze(data):
+    core.fields(data, ["口径", "需求"], ["标题", "样本量", "组合明细", "单项人数", "层级", "层级检验",
+                                       "缺口", "建议", "计数单位"])
+    items = names(data["需求"])
     out = {"标题": core.label(data, "标题") if "标题" in data else "需求金字塔",
-           "口径": core.label(data, "口径"), "样本量": n,
-           "计算依据": "同人组合明细" if groups is not None else "单项人数，仅知可能范围",
-           "说明": "上下界相同表示人数已确定。层序来自输入，累计覆盖递减不能证明先后或销量。",
-           "全部候选": {"同时人数": all_items, "任一人数": any_item},
-           "单项": single, "两项": pairs, "自下而上": levels, "未分层": [k for k in items if k not in path]}
+           "口径": core.label(data, "口径"),
+           "计数单位": core.label(data, "计数单位") if "计数单位" in data else "人"}
+    tiers = data.get("层级", [])
+    if "层级检验" in data:
+        if "层级" in data:
+            raise ValueError("层级检验与手填层级不可同时使用")
+        study = out["层级检验"] = order.assess(data["层级检验"], items)
+        tiers = [{"本层": [item], "依据": "由本次入围与选择对照支持"} for item in study["自下而上"]]
+    if "样本量" in data:
+        out.update(coverage(data, items, tiers))
+    elif "层级检验" in data and not {"组合明细", "单项人数", "缺口"}.intersection(data):
+        out.update({"计算依据": "仅测层级，市场覆盖未测", "自下而上": tiers,
+                    "未分层": [k for k in items if k not in study["自下而上"]]})
+    else:
+        raise ValueError("测覆盖须提供样本量和计数，只有层级检验时省略全部覆盖字段")
+    out["层序依据"] = "入围与选择对照" if "层级检验" in data else ("人工给定，未作自动检验" if tiers else "未定")
     if "建议" in data:
         keys = ["守住", "验证", "暂缓"]
+        if not isinstance(data["建议"], dict):
+            raise ValueError("建议须为包含守住、验证、暂缓三个文本字段的对象")
         core.fields(data["建议"], keys)
         out["建议"] = {k: core.label(data["建议"], k) for k in keys}
     return out
@@ -130,47 +151,115 @@ def span(bounds):
     return str(lo) if lo == hi else f"{lo}–{hi}"
 
 
-def bar(name, limits, n, order=None):
+def bar(name, limits, n, unit, order=None):
     lo, hi = [percent(x, n) for x in limits]
     number = f"<small>{order:02}</small>" if order else ""
     rates = span([f"{x:g}" for x in (lo, hi)])
     return (f'<div class="level"><b>{number}{escape(name)}</b>'
             f'<div class="bar"><i style="width:{hi}%"></i><em style="width:{lo}%"></em></div>'
-            f'<strong>{span(limits)} 人<small>{rates}%</small></strong></div>')
+            f'<strong>{span(limits)} {unit}<small>{rates}%</small></strong></div>')
+
+
+def row(*cells):
+    return "<tr>" + "".join(f"<td>{escape(str(v))}</td>" for v in cells) + "</tr>"
+
+
+def metric(value):
+    if not value:
+        return "未测"
+    text = f'{value["估计"]:.2f}'
+    if "范围" in value:
+        lo, hi = value["范围"]
+        text += f" [{lo:.2f}, {hi:.2f}]"
+    return text
+
+
+def evidence(study, unplaced):
+    if not study:
+        return ""
+    title = " → ".join(study["自下而上"]) or "暂不排成一条路径"
+    html = [f'<section class="test"><h2>层级检验 · {escape(title)}</h2><p>{study["合图说明"]}</p>']
+    if "阈值" in study:
+        low, high, small, useful = [study["阈值"][k] for k in order.LIMITS]
+        html.append(f'<p class="hint">入围低线 ≤ {low}%　高线 ≥ {high}%　可忽略 ±{small} 个百分点　'
+                    f'有用增益 ≥ {useful} 个百分点</p>')
+    else:
+        html.append('<p class="hint">未预设阈值，保留差异，不自动定向。</p>')
+    if unplaced:
+        html.append(f'<p>未纳入统一层序　{escape("、".join(unplaced))}</p>')
+    for pair in study["对照"]:
+        label = " → ".join(pair["方向"]) or "不定向"
+        html.append(f'<h3>A　{escape(pair["A"])}　 /　 B　{escape(pair["B"])}</h3>'
+                    f'<p>{pair["设计"]} · {pair["入围形态"]} · {escape(label)}　{pair["判断"]}</p>'
+                    '<table><thead><tr><th>版本</th><th>原组样本</th><th>入围率 %</th>'
+                    '<th>选中率 %</th></tr></thead><tbody>')
+        for name, group in pair["四组"].items():
+            html.append(row(name, group["样本量"], metric(group.get("入围率%")), metric(group["选中率%"])))
+        html.append('</tbody></table><table><thead><tr><th>选中率变化</th><th>差异（百分点）</th></tr></thead><tbody>')
+        for name, effect in pair["差异百分点"].items():
+            html.append(row(name, metric(effect)))
+        html.append('</tbody></table><details><summary>查看达标口径、分组计数与绕行核查</summary>')
+        for key in ("达标口径", "绕行检查", "核查记录"):
+            if key in pair:
+                html.append(f'<p><b>{key}</b>　{escape(pair[key])}</p>')
+        for name, g in pair["四组"].items():
+            html.append(f'<p>{name}　入围 {g.get("入围", "未测")}　选中 {g["选中"]}　原组 {g["样本量"]}</p>')
+        if "四格入围模式占比界限" in pair:
+            lo, hi = pair["四格入围模式占比界限"]["含抽样误差%"]
+            html.append(f'<p>若每个对象在各版本下的入围反应稳定，与四组高低完全一致的对象'
+                        f'占比只能界在 {lo:.2f}% 至 {hi:.2f}%。无法确定具体是谁或其心理顺序。</p>')
+        html.append("</details>")
+    html.append(f'<p class="hint">选中口径　{escape(study["选中定义"])}</p>')
+    if "入围定义" in study:
+        html.append(f'<p class="hint">入围口径　{escape(study["入围定义"])}</p>')
+    if study["同时覆盖的比例数"]:
+        html.append('<p class="hint">方括号为随机组的保守 95% 同时范围。按未舍入数判断，选择率以原始分组为分母。</p>')
+    return "".join(html) + "</section>"
 
 
 def render(out):
-    def row(*cells):
-        return "<tr>" + "".join(f"<td>{escape(str(v))}</td>" for v in cells) + "</tr>"
 
     levels = out["自下而上"]
-    n = out["样本量"]
+    n = out.get("样本量")
+    unit = escape(out["计数单位"])
 
     def chart(key):
-        return "".join(bar(" + ".join(t["本层"]), t[key], n, i)
+        if not n:
+            return ""
+        return "".join(bar(" + ".join(t["本层"]), t[key], n, unit, i)
                        for i, t in reversed(list(enumerate(levels, 1))))
 
     notes = "".join(f'<p><b>{escape(" + ".join(t["本层"]))}</b> {escape(t["依据"])}</p>' for t in levels)
-    if levels and out["未分层"]:
+    if levels and out["未分层"] and "层级检验" not in out:
         notes += "<p>另列未分层需求　" + escape("、".join(out["未分层"])) + "</p>"
-    if notes:
+    if notes and not out.get("层级检验"):
         notes = "<details><summary>查看分层依据与待验证的问题</summary>" + notes + "</details>"
+    elif out.get("层级检验"):
+        notes = ""
     singles = flat = ""
-    for name, s in out["单项"].items():
+    for name, s in out.get("单项", {}).items():
         if not levels:
-            flat += bar(name, [s["人数"]]*2, n)
+            flat += bar(name, [s["人数"]]*2, n, unit)
         rate = s.get("缺口中行动率%")
         singles += row(name, s["人数"], f'{s["覆盖率%"]:.1f}%', s.get("未满足", "—"),
                        s.get("已行动", "—"), "—" if rate is None else f"{rate:.1f}%")
     pairs = "".join(row(" + ".join(p["需求"]), span(p["同时人数"]), span(p["任一人数"]))
-                    for p in out["两项"])
-    if len(out["单项"]) > 2:
+                    for p in out.get("两项", []))
+    if len(out.get("单项", {})) > 2:
         group = out["全部候选"]
         pairs += row("全部候选", span(group["同时人数"]), span(group["任一人数"]))
     advice = "".join(f'<div><h3>{k}</h3>{escape(v)}</div>' for k, v in out.get("建议", {}).items())
     template = Path(__file__).resolve().parents[1] / "assets" / "pyramid.html"
+    basis = out["计算依据"] + (f" · {n} {unit}" if n else "")
+    structure = ""
+    if not n and levels:
+        boxes = [f'<b>{escape(t["本层"][0])}</b>' for t in reversed(levels)]
+        structure = ('<section class="structure"><h2>需求层序</h2>' + '↑'.join(boxes) +
+                     '<p class="hint">从下向上读。覆盖未测，框宽不代表市场规模。</p></section>')
     return Template(template.read_text(encoding="utf-8")).substitute(
-        title=escape(out["标题"]), scope=escape(out["口径"]), basis=out["计算依据"], n=out["样本量"],
+        title=escape(out["标题"]), scope=escape(out["口径"]), basis=basis, n=n or "", unit=unit,
+        evidence=structure+evidence(out.get("层级检验"), out["未分层"]),
+        origin=out["层序依据"], reach_hidden="" if n else "hidden",
         mode="tiered" if levels else "flat", joint=chart("累计人数"), own=chart("本层同时人数"), flat=flat,
         notes=notes, singles=singles, pairs=pairs, advice=advice, pair_hidden="" if pairs else "hidden")
 

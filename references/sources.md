@@ -28,6 +28,16 @@
 - Noriaki Kano 等（1984），[Attractive Quality and Must-Be Quality](https://www.jstage.jst.go.jp/article/quality/14/2/14_KJ00002952366/_article)。分别看缺失带来的不满和增强带来的满意。满意度分类本身不能证明顾客在某次购买中有一票否决权。
 - Timothy J. Gilbride、Greg M. Allenby（2004），[A Choice Model with Conjunctive, Disjunctive, and Compensatory Screening Rules](https://pubsonline.informs.org/doi/10.1287/mksc.1030.0032)。比较全部达标、任一达标、可补偿等候选筛选规则。本技能的访谈表不承担论文的模型估计功能。
 
+## 从入围到选中
+
+[层级判定](order.md)的三项差异检验、入围形态、例外核查和示例阈值为本技能的保守操作规则，以下研究没有验证这套组合规则或给出通用行业分界线。
+
+- John R. Hauser 等（2010），[Disjunctions of Conjunctions](https://stuff.mit.edu/~hauser/Hauser%20Articles%205.3.12/Hauser_Toubia_Evgeniou_Befurt_Dzyabura_DOC_JMR_2010.pdf#page=2)。直接询问受访者会考虑哪些产品，允许多组条件各自形成入围路径。本技能据此区分备选清单与最终选择，并检查绕行路径。
+- Riccarda Moser、Roberta Raffaelli（2014），[苹果选择实验](https://iris.unitn.it/handle/11572/98590)。实际选择可能突破事先声称的底线。追踪真实放弃和仍然接受的例外。
+- Jacob Montgomery、Brendan Nyhan、Michelle Torres，[实验后筛选的偏差](https://cpb-us-e1.wpmucdn.com/sites.dartmouth.edu/dist/5/2293/files/2021/03/post-treatment-bias.pdf)。若处理会影响谁入围，仅在入围者中比较可能改变估计对象。选择率固定用最初分配数。
+- Daniël Lakens（2017），[等效检验入门](https://pubmed.ncbi.nlm.nih.gov/28736600/)。借用预设可忽略范围并排除有意义差异的思想。本工具采用保守同时区间，未复刻论文中的双单侧检验。
+- Tyler VanderWeele、Mirjam Knol（2014），[A Tutorial on Interaction](https://www.degruyterbrill.com/document/doi/10.1515/em-2013-0005/html)。群体交互和个体机制需分开。四格潜在入围反应的界限是上文并集与交集不等式的直接应用。
+
 ## 如何区分同时出现、互补、替代和冲突
 
 - Matthew Gentzkow（2007），[Valuing New Goods in a Model with Complementarity](https://web.stanford.edu/~gentzkow/research/print_online.pdf)。纸媒与网络新闻案例提示，重合使用者可能只是对同一主题有偏好。共同使用不足以判断经济上的互补。这里的撤选对照只用来追踪流向。

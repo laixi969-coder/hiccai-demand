@@ -61,6 +61,24 @@ class PyramidTests(unittest.TestCase):
         self.assertNotIn("已行动", r)
         self.assertNotIn("缺口中行动率%", r)
 
+    def test_organization_and_project_units(self):
+        for unit, data in [("家", dict(self.exact, 层级=[layer("A"), layer("B")])),
+                           ("个项目", self.marginal)]:
+            original = analyze(data)
+            changed = analyze(dict(data, 计数单位=unit))
+            self.assertEqual(original["计数单位"], "人")
+            self.assertEqual(original["全部候选"], changed["全部候选"])
+            page = render(changed)
+            self.assertIn("20 " + unit, page)
+            self.assertIn("14 " + unit, page)
+            self.assertNotIn(" 人", page)
+
+    def test_unit_label_handling(self):
+        for invalid in (" ", 4, None, True):
+            with self.assertRaises(ValueError):
+                analyze(dict(self.exact, 计数单位=invalid))
+        self.assertNotIn("<script>", render(analyze(dict(self.exact, 计数单位="<script>"))))
+
     def test_html_safely_renders_names_and_ranges(self):
         data = dict(self.marginal, 标题="<script>alert(1)</script>", 层级=[layer("A"), layer("B")])
         page = render(analyze(data))

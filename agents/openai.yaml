@@ -1,4 +1,4 @@
 interface:
   display_name: "hiccai-demand · 需求金字塔"
-  short_description: "找出顾客同时需要什么，验证底层门槛与市场广度，画出需求金字塔并给出产品取舍"
-  default_prompt: "用 $hiccai-demand 画一张需求金字塔，找出该一起满足的需求、优先守住的底线和各层覆盖面，给出一条能验证的产品建议。"
+  short_description: "交换缺项检验需求层级，区分入围门槛和最终选择，测量组合覆盖面并给出产品取舍"
+  default_prompt: "用 $hiccai-demand 画需求金字塔，检验哪些条件决定入围、哪些改善能改变最终选择，并说明什么证据会让你改判。"

@@ -49,6 +49,15 @@ td:first-child{font-weight:550}
 .actions{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;font-size:14px}
 .actions h3{margin-bottom:5px;color:var(--green);font-size:16px}
 .actions div:nth-child(2) h3{color:#a94b23}
+.test h2{color:var(--green)}
+.test h3{margin-top:15px;font-size:15px}
+.test td{font-size:14px}
+.test table{table-layout:fixed}
+.test th:first-child{width:21%}
+.test th:nth-last-child(3){width:14%}
+.structure{text-align:center}
+.structure b{display:block;max-width:380px;margin:8px auto;padding:9px;background:#e4eee8;border:1px solid #b3cabe}
+.structure b:last-of-type{color:#fff;background:var(--green)}
 footer{margin-top:22px}
 @media(max-width:600px){
 body{font-size:14px}
@@ -57,7 +66,7 @@ header{font-size:11px}
 .level{grid-template-columns:1fr 1.5fr 1fr;gap:6px}
 .level b small{display:none}
 .level strong{font-size:14px}
-td,th{font-size:12px;padding:7px 3px}
+td,th,.test td{font-size:12px;padding:7px 3px}
 .actions{grid-template-columns:1fr;gap:12px}
 }
 @media print{
@@ -71,31 +80,32 @@ details:not([open]),nav{display:none}
 }
 </style>
 <main class="$mode">
-<header><b><i class="logo"></i>hiccai-demand</b><span>$basis · $n 人</span></header>
+<header><b><i class="logo"></i>hiccai-demand</b><span>$basis</span></header>
 <h1>$title</h1>
 <p>$scope</p>
-<section class="chart">
+<section class="chart" $reach_hidden>
 <input type="radio" id="joint" name="width" checked>
 <input type="radio" id="own" name="width">
 <div class="lead"><h2>需求金字塔</h2><nav><label for="joint">累计要求</label><label for="own">只看本层</label></nav></div>
-<div class="joint">$joint<p class="hint">累计要求 · 统计从底层到本层的条件都提出的人。每加一项条件，交集只会持平或缩小，不能据此判定先后。</p></div>
-<div class="own">$own<p class="hint">只看本层 · 同时提出本层各项要求的人，不限定其他层。比较各层实际宽度，检查底层是否更普遍。</p></div>
-<p class="hint">每条满宽为 $n 人。出现斜纹时，实色到下界，斜纹延伸到上界。层序来自输入。</p>
+<div class="joint">$joint<p class="hint">累计要求 · 统计从底层到本层的条件都提出的对象。每加一项条件，交集只会持平或缩小，不能据此判定先后。</p></div>
+<div class="own">$own<p class="hint">只看本层 · 统计同时提出本层各项要求的对象，不限定其他层。比较各层实际宽度，检查底层是否更普遍。</p></div>
+<p class="hint">每条满宽为 $n $unit。出现斜纹时，实色到下界，斜纹延伸到上界。层序依据　$origin</p>
 $notes
 </section>
-<section class="no-chart">
+<section class="no-chart" $reach_hidden>
 <h2>并列需求 · 层序未定</h2>
 $flat
-<p class="hint">条宽表示各项占 $n 人的比例。未提供单向前置关系，人数多少不能确定层序。</p>
+<p class="hint">条宽表示各项占 $n $unit 的比例。未确定统一层序，不能按覆盖率排序。</p>
 </section>
-<section>
+$evidence
+<section $reach_hidden>
 <h2>需求评估</h2>
 <table>
-<thead><tr><th>单项要求</th><th>人数</th><th>覆盖率</th><th>未满足</th><th>已行动</th><th>行动率</th></tr></thead>
+<thead><tr><th>单项要求</th><th>数量（$unit）</th><th>覆盖率</th><th>未满足</th><th>已行动</th><th>行动率</th></tr></thead>
 <tbody>$singles</tbody>
 </table>
-<p class="hint">覆盖率以全部 $n 人为分母。行动率以该项未满足的人为分母。横线表示未测或分母为零。</p>
-<details $pair_hidden><summary>查看需求组合的重叠人数</summary>
+<p class="hint">覆盖率以全部 $n $unit 为分母。行动率以该项未满足的对象为分母。横线表示未测或分母为零。</p>
+<details $pair_hidden><summary>查看需求组合的重叠数量（$unit）</summary>
 <table><thead><tr><th>需求组合</th><th>同时提出</th><th>至少提出一项</th></tr></thead><tbody>$pairs</tbody></table></details>
 </section>
 <section class="actions">$advice</section>
