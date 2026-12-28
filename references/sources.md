@@ -87,3 +87,22 @@
 - Raghuram Iyengar、Young-Hoon Park（2016 工作论文），[推荐券现场实验](https://knowledge.wharton.upenn.edu/wp-content/uploads/2016-06-28-Iyengar-Paper.pdf)。将原顾客、受邀者、补贴和全部收入放在同一对照中核算。用码量不能代替新增购买。
 - Martin Saveski 等（2017），[Detecting Network Effects](https://faculty.washington.edu/msaveski/assets/publications/2017_detecting_network_effects/paper.pdf)。推荐或互动会让不同随机组互相影响。根据传播边界考虑社群随机和外溢检查。
 - Steven D. Levitt、John A. List、Chad Syverson（2012 工作论文），[Learning by Doing](https://www.nber.org/papers/w18017) 与 C. Lanier Benkard（2000），[Learning and Forgetting](https://www.aeaweb.org/articles?id=10.1257%2Faer.90.4.1034)。为验证经验积累、效率改善与遗忘提供研究思路。制造业的学习参数不能直接套到零售、防流失或推荐。
+
+## 需求演化、体验与机会预测
+
+[第五阶段的操作规则](evolution.md)把预期、降级、表达与额外升级分开测量。连续窗口、决策线、体验试验设计与预测选择规则均为本技能的应用设计。原论文没有为任何一类商品规定统一的标配化速度。
+
+### 哪些变化值得追踪
+
+- Martin Löfgren、Lars Witell、Anders Gustafsson（2011），[Theory of Attractive Quality and Life Cycles of Quality Attributes](https://doi.org/10.1108/17542731111110267) 与[研究摘要](https://www.researchgate.net/publication/233835212_Theory_of_attractive_quality_and_life_cycles_of_quality_attributes)。两次消费者调查展示了不同的质量属性路径，包括稳定、短期流行和回退。不能把两批人的分类变化直接当作个人转变。
+- L. Nilsson-Witell、Anders Fundin（2005），[Dynamics of Service Attributes](https://research.chalmers.se/publication/115031)。技术采用阶段有助于解释不同用户对同一服务的看法。领先用户与大众之间的差异须再用时间数据验证。
+- William Boulding、Ajay Kalra、Richard Staelin、Valarie A. Zeithaml（1993），[A Dynamic Process Model of Service Quality](https://journals.sagepub.com/doi/10.1177/002224379303000102)。将预计会发生什么与认为应该怎样分开提问。该研究涉及服务感知与行为意向，购买变化仍需实测。
+- Eric von Hippel（1986），[Lead Users](https://evhippel.mit.edu/wp-content/uploads/2013/08/lead-users-paper-1986.pdf)。通过领先用户已经付出的成本和自行设计的解决方案发现新机会，另找代表性样本估计普及程度。
+
+### 如何区分体验、构成和趋势
+
+- Keith M. Marzilli Ericson、Andreas Fuster（2011），[Expectations as Endowments](https://academic.oup.com/qje/article-abstract/126/4/1879/1922815)。参考随机改变预期的实验思路。估值与交换实验的结果不能直接外推到送达时效或其他产品。
+- Bart J. Bronnenberg、Jean-Pierre H. Dubé、Matthew Gentzkow（2012），[The Evolution of Brand Preferences](https://pubs.aeaweb.org/doi/10.1257/aer.102.6.2472)。迁居与品牌选择研究提示过去的环境可能影响当下偏好，须区分对品牌的熟悉和对任务标准的要求。
+- UK Data Service，[重复横截面与纵向数据](https://ukdataservice.ac.uk/app/uploads/changeovertime.pdf)。群体随时间的变化和同一个人的变化需要不同的数据结构。
+- Richard J. Klein、Charlotte A. Schoenborn（2001），[直接标准化方法](https://www.cdc.gov/nchs/data/statnt/statnt20.pdf)。借用对各层比例应用固定构成的数学方法，不套用原文的人群分类或权重。
+- Rob J. Hyndman、George Athanasopoulos（2021），[简单预测基准](https://otexts.com/fpp3/simple-methods.html)和[时间序列交叉验证](https://otexts.com/fpp3/tscv.html)。逐轮以过去预测下一期，对比沿用上期与漂移。所列平均绝对误差用于比较历史表现，不提供未来概率保证。

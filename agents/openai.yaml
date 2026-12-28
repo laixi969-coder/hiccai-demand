@@ -1,4 +1,4 @@
 interface:
   display_name: "hiccai-demand · 需求研究"
-  short_description: "测量需求强度和竞争价值，检验互补与增长飞轮，比较长期收益和资金压力"
-  default_prompt: "用 $hiccai-demand 研究哪些需求值得一起满足，比较单项与组合的长期收益，检验复购、推荐和经验积累能否支撑增长。"
+  short_description: "衡量需求强度、竞争和增长价值，跟踪卖点何时变成基本要求，验证下一次升级机会"
+  default_prompt: "用 $hiccai-demand 分析需求演化，区分客群变化与标准抬升，判断现在要守住什么、下一项升级先在哪个场景验证。"
