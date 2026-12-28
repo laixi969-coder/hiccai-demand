@@ -6,7 +6,7 @@
 
 ## 三条原则的依据
 
-需求组合、底层优先、市场广度沿用科学算法的提问方式。分别用同一次选择的重叠、缺项对照和单项覆盖检验。分开报告本层与累计宽度、在缺少同人记录时计算范围，均为本技能的操作设计。详见[需求金字塔](pyramid.md)。
+沿用上述讨论中的三个问题。用同一次选择的需求重叠检验组合，用缺项对照检验底层优先，用单项覆盖检验市场广度。分开报告本层与累计宽度、在缺少同人记录时计算范围，均为本技能的操作设计。详见[需求金字塔](pyramid.md)。
 
 - Pew Research Center（2019），[逐项回答与多选列表的比较](https://www.pewresearch.org/methods/2019/05/09/when-online-survey-respondents-only-select-some-that-apply/)。提问方式可能影响勾选比例。固定访谈口径，别把选项顺序、提示或勾选习惯解释成需求强弱。
 - Duke University，[概率讲义中的并集上界与交集下界](https://www2.stat.duke.edu/courses/Fall16/sta611.01/Lecture/Lecture02.pdf#page=7)。当各项计数来自同一总体而缺少交叉表时，计算能成立的范围。不需要假定各项相互独立。

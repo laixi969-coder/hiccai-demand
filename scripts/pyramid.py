@@ -178,7 +178,7 @@ def evidence(study, unplaced):
     if not study:
         return ""
     title = " → ".join(study["自下而上"]) or "暂不排成一条路径"
-    html = [f'<section class="test"><h2>层级检验 · {escape(title)}</h2><p>{study["合图说明"]}</p>']
+    html = [f'<div class="test"><h3>层级检验 · {escape(title)}</h3><p>{study["合图说明"]}</p>']
     if "阈值" in study:
         low, high, small, useful = [study["阈值"][k] for k in order.LIMITS]
         html.append(f'<p class="hint">入围低线 ≤ {low}%　高线 ≥ {high}%　可忽略 ±{small} 个百分点　'
@@ -214,7 +214,7 @@ def evidence(study, unplaced):
         html.append(f'<p class="hint">入围口径　{escape(study["入围定义"])}</p>')
     if study["同时覆盖的比例数"]:
         html.append('<p class="hint">方括号为随机组的保守 95% 同时范围。按未舍入数判断，选择率以原始分组为分母。</p>')
-    return "".join(html) + "</section>"
+    return "".join(html) + "</div>"
 
 
 def render(out):
@@ -249,16 +249,24 @@ def render(out):
         group = out["全部候选"]
         pairs += row("全部候选", span(group["同时人数"]), span(group["任一人数"]))
     advice = "".join(f'<div><h3>{k}</h3>{escape(v)}</div>' for k, v in out.get("建议", {}).items())
+    if advice:
+        advice = f'<div class="actions">{advice}</div>'
+    else:
+        advice = ('<p>产品取舍待定。现有材料未给出行动建议。</p>'
+                  '<p class="hint">先选一个改动与现状对照，约定用什么结果决定保留、调整或暂缓。</p>')
     template = Path(__file__).resolve().parents[1] / "assets" / "pyramid.html"
     basis = out["计算依据"] + (f" · {n} {unit}" if n else "")
     structure = ""
     if not n and levels:
         boxes = [f'<b>{escape(t["本层"][0])}</b>' for t in reversed(levels)]
-        structure = ('<section class="structure"><h2>需求层序</h2>' + '↑'.join(boxes) +
-                     '<p class="hint">从下向上读。覆盖未测，框宽不代表市场规模。</p></section>')
+        structure = ('<div class="structure">' + '↑'.join(boxes) +
+                     '<p class="hint">从下向上读。覆盖未测，框宽不代表市场规模。</p></div>')
+    elif not n:
+        structure = ('<p>并列需求 · 层序未定</p><p>' + escape("、".join(out["未分层"])) +
+                     '</p><p class="hint">覆盖未测，暂不估计各项需求的市场广度。</p>')
     return Template(template.read_text(encoding="utf-8")).substitute(
         title=escape(out["标题"]), scope=escape(out["口径"]), basis=basis, n=n or "", unit=unit,
-        evidence=structure+evidence(out.get("层级检验"), out["未分层"]),
+        structure=structure, evidence=evidence(out.get("层级检验"), out["未分层"]),
         origin=out["层序依据"], reach_hidden="" if n else "hidden",
         mode="tiered" if levels else "flat", joint=chart("累计人数"), own=chart("本层同时人数"), flat=flat,
         notes=notes, singles=singles, pairs=pairs, advice=advice, pair_hidden="" if pairs else "hidden")

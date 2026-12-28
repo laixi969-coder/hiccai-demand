@@ -48,6 +48,24 @@ class OrderTests(unittest.TestCase):
         self.assertIn(self.a, page)
         self.assertIn(self.b, page)
 
+    def test_trial_without_reach_or_thresholds_keeps_the_decision_open(self):
+        del self.data["样本量"], self.data["组合明细"], self.study["阈值"]
+        self.data.pop("建议", None)
+        page = render(analyze(self.data))
+        self.assertIn("覆盖未测", page)
+        self.assertIn("未预设阈值", page)
+        self.assertIn("产品取舍待定", page)
+        self.assertNotIn("保留原格式 → 合并批注", page)
+        self.assertNotIn("120 家", page)
+
+    def test_decision_includes_only_the_supplied_actions_as_plain_text(self):
+        self.data["建议"] = {"守住": "保留导出", "验证": "渠道同价试销", "暂缓": "<b>全量切换</b>"}
+        page = render(analyze(self.data))
+        self.assertIn("保留导出", page)
+        self.assertIn("渠道同价试销", page)
+        self.assertIn("&lt;b&gt;全量切换&lt;/b&gt;", page)
+        self.assertNotIn("产品取舍待定", page)
+
     def test_positive_choice_interaction_alone_does_not_identify_a_gate(self):
         for arm in self.groups.values():
             del arm["入围"]
