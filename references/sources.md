@@ -106,3 +106,16 @@
 - UK Data Service，[重复横截面与纵向数据](https://ukdataservice.ac.uk/app/uploads/changeovertime.pdf)。群体随时间的变化和同一个人的变化需要不同的数据结构。
 - Richard J. Klein、Charlotte A. Schoenborn（2001），[直接标准化方法](https://www.cdc.gov/nchs/data/statnt/statnt20.pdf)。借用对各层比例应用固定构成的数学方法，不套用原文的人群分类或权重。
 - Rob J. Hyndman、George Athanasopoulos（2021），[简单预测基准](https://otexts.com/fpp3/simple-methods.html)和[时间序列交叉验证](https://otexts.com/fpp3/tscv.html)。逐轮以过去预测下一期，对比沿用上期与漂移。所列平均绝对误差用于比较历史表现，不提供未来概率保证。
+
+## 需求创造、替代与新品类
+
+下列研究支持提出问题、选择对照和检验预测。五项核算、持续新增的判断规则、分层回测门槛和商户示例为本技能的设计。没有研究证明这些门槛普遍有效。
+
+- Efosa Ojomo、Rich Alton（2020），[Avoiding the Prosperity Paradox](https://www.christenseninstitute.org/wp-content/uploads/2020/09/Avoiding_the_prosperity_paradox.pdf#page=11)。从付不起、找不到、没时间、不会用调查非消费。障碍消失后是否真会使用，仍须实测。
+- Glen Urban、Eric von Hippel（1988），[领先用户和工业新品开发](https://dspace.mit.edu/entities/publication/27966de4-f9f7-46f1-8b08-7ae0143fde3f)。从领先用户的自创方法提取候选场景，再到一般用户中验证。原文涉及电路板辅助设计。
+- Victor Couture 等（2018，工作论文），[中国农村电商接入实验](https://www.nber.org/papers/w24384)。物流障碍缓解带来的收益集中在部分家庭。先按干预前的约束分组，不把技术普及等同于人人受益。
+- Paul Slovic（1995），[The Construction of Preference](https://scholarsbank.uoregon.edu/items/8bfbe1ef-a008-470a-a730-625bfc00c192)。询问与呈现方式可能影响偏好表达。把当下选择与撤去提示后的跨品牌选择分开测。
+- Peter Christensen、Gustavo Nino、Adam Osman（2023，工作论文），[埃及网约车折扣实验](https://www.nber.org/papers/w31330)。五折组在平台的使用量超过原来的四倍，全方式每周出行距离增幅约 49%。渠道与总量的估计对象不同，不能相减求替代量，也不能把降价效果归给技术。
+- Atif Mian、Amir Sufi（2012），[美国汽车置换补贴与购买提前](https://doi.org/10.1093/qje/qjs024)。追踪政策结束后的回落，检查购买时点转移。具体跟踪期应匹配自己的采购节奏。
+- Chad Navis、Mary Ann Glynn（2010），[卫星广播如何成为市场品类](https://journals.sagepub.com/doi/10.2189/asqu.2010.55.3.439)。关注企业以外的受众是否接受共同分类，以及何时开始比较类内差异。单个行业的历史分析不提供跨行业成立率。
+- Tilmann Gneiting、Adrian Raftery（2007），[概率预测评分规则](https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf)。采用二元结果的平方误差评价事前概率。平均误差降低仍需另外检查预测概率和事后频率是否一致。

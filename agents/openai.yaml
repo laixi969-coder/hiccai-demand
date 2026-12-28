@@ -1,4 +1,4 @@
 interface:
   display_name: "hiccai-demand · 需求研究"
-  short_description: "衡量需求强度、竞争和增长价值，跟踪卖点何时变成基本要求，验证下一次升级机会"
-  default_prompt: "用 $hiccai-demand 分析需求演化，区分客群变化与标准抬升，判断现在要守住什么、下一项升级先在哪个场景验证。"
+  short_description: "测量需求强度与竞争价值，追踪需求演化，检验新品带来的新增消费和长期增长机会"
+  default_prompt: "用 $hiccai-demand 判断新品满足了谁的什么需求，有多少新增消费、多少替代，下一步怎样验证新品类机会。"
